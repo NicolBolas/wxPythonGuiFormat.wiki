@@ -184,3 +184,12 @@ Attributes:
 ## Element static text
 
 ## Element button
+
+## Element spacer
+
+A `spacer` simply inserts space into the current sizer. It acts like a non-visible window that takes up a certain amount of room in the layout. This uses `wxSizer::Add` to add space rather than a window.
+
+Attributes:
+
+* `size`: Optional. The size to be taken up by the spacer.
+* `proportion`: Optional integer. It acts like the equivalently-named [sizer positioning group](#group-sizer-positioning) attribute.
