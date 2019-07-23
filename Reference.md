@@ -44,6 +44,16 @@ For box sizers, the following attributes are available:
 
 * `box.orient`: Required for a box sizer. Defines the orientation of the sizer: `"horizontal"` or `"vertical"`.
 
+For grid sizers, the following attributes are available:
+
+* `grid.columns`, `grid.rows`: At least one of these must be present for a grid sizer. These define the number of columns and rows for the grid. 0 or not specifying one of them means that the number should be automatically determined (essentially expanding indefinitely in that direction).
+
+* `grid.vgap`, `grid.hgap`: Optional. These define the gap in pixels between columns or rows respectively. Defaults to 0.
+
+* `grid.fixed`: Optional, boolean value. If this is true, then the sizer will be a `wxGridSizer` with all columns and rows sharing the same size. If true, the sizer will be a `wxFlexGridSizer`, which allows columns and rows to have the width and height of the largest item within each, respectively.
+
+    Defaults to false.
+
 ### Group Sizer Positioning
 
 When a WX window is added as a child of another window, its position and size is (usually) governed by a sizer. These attributes provide the effective parameters to `wx.Sizer.Add`.
