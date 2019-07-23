@@ -2,13 +2,19 @@
 
 # General information
 
+Since wxPython GUI Builder is based on wxPython and thus wxWidgets, this documentation will not attempt to explain wxWidget-specific concepts. So the details of the sizer mechanism or AUIs will not be covered. There are many pages on the Internet about such things.
 
-## Scripting and event handling.
 
-The `app` element contains a number of 
 
-Any attribute that is prefixed by `py.` stores a single Python expression.
+## Scripting and event handling
 
+The `app` element contains a number of [`module` elements](#element-module). These define Python modules which are to be made . Note that the path to the target XML file is part of the current path, so Python files in the same directory and packages in subdirectories are available.
+
+Any attribute that is prefixed by `py.` stores a single Python expression. These attributes are usually event handlers for a window of some kind. For event handlers, these expressions will be invoked whenever the event fires, being given a single parameter `event`. The only Python modules that are available to any particular `py.` element are those in the `module` list, as well as `wx` itself. Since `py.` elements are restricted to expressions, if you need more involved processing, you will need to call out to some other function.
+
+## Boolean values
+
+Some attributes have boolean values. This system uses lowercase "true" and "false" as the only valid boolean values.
 
 ## Attribute groups
 
@@ -24,21 +30,93 @@ Elements that represent actual `wxWindow`-derived windows are (usually) part of 
 	
 * `tooltip`: An optional string used as the tool-tip for the window.
 
+* `width`: Optional integer defining the window's expected minimum width.
+
+* `height`: Optional integer defining the window's expected minimum height.
+
 ### Group Sizer Definition
 
 Any element which represents a window that contains other windows (except the `frame`, which uses the AUI system to manage its direct children) must provide information needed to define a sizer. These attributes define the sizer used.
 
+The name of the attribute tells you what kind of sizer is being created, and you cannot mix attributes for different kinds of sizers. All window-containing elements must provide attributes for one of the sizer types.
 
+For box sizers, the following attributes are available:
+
+* `box.orient`: Required for a box sizer. Defines the orientation of the sizer: `"horizontal"` or `"vertical"`.
 
 ### Group Sizer Positioning
 
+When a WX window is added as a child of another window, its position and size is (usually) governed by a sizer. These attributes provide the effective parameters to `wx.Sizer.Add`.
+
+* `halign`: Optional. Defines the horizontal alignment of the window within the sizer's space. It may be "top", "center", or "bottom".
+
+	Defaults to "top".
+	
+* `valign`: Optional. Defines the vertical alignment of the window within the sizer's space. It may be "left", "center", or "right".
+
+	Defaults to "left".
+	
+* `expand`: Optional, [boolean valued](#boolean-values). If true, then the window's size will expand to take up all of the available space provided by the sizer for that area. Otherwise, the window will be limited to its preferred size (specified either explicitly or computed implicitly).
+
+* `proportion`: Optional integer. If the value is non-zero, this represents the ratio of the leftover area the sizer will give this control relative to other controls with non-zero `proportion` values.
+
+	Defaults to 0.
+	
+* `border.size`: Optional integer. Defines the number of pixels of space between this window and the edge of the sizer region in the directions specified by `border.dir`. If this attribute is specified, so too must be `border.dir`.
+
+	Defaults to 0.
+	
+* `border.dir`: Optional. The directions that the border size applies to. This value is a `|` separated series of the following directions: "left", "right", "top", and "bottom". So if you want a particular spacing border on the left and right, you specify `left|right`. You may also use "all" to specify all directions.
+
+### Group AUI Positioning
+
+The direct child windows of the [frame window](#element-frame) are managed, not by the WX sizer system, but by WX's AUI system. These use a separate set of attributes, owing to their more complex nature. These attributes provide the contents of a `wxAuiPaneInfo` object which is applied to that particular child window.
+
+* `aui.name`: Optional. AUI panes are given names, which allows the system to distinguish a specific pane. This makes it possible to save the AUI configuration and restore it later, or to find AUI panes which are hidden and revive them or whatever. Names must be unique with an AUI.
+
+	Because of the importance the AUI system places on names (particularly in saving/restoring pane layouts), the builder adds some additional logic. If you do not specify an `aui.name`, the system will use the window's `id` as the name. If you did not specify that as well, the system will generate an identifier name, based entirely on the order the items appear in the XML file.
+
+* `aui.dock`: Required. Specifies the direction the window will be docked in, relative to the main window. The directions are "top", "bottom", "left", "right", and "center"; the latter is only valid if the element is a [`panel`](#element-panel), not a `toolbar`.
+
+* `aui.row`: Optional integer. Defines the row that this docked item appears in within its layer. This value is meaningless for a pane docked in the center.
+
+* `aui.layer`: Optional integer. Defines the layer number for this docked item. Higher numbers are farther from the center pane. This value is meaningless for a pane docked in the center.
+
+* `aui.resizeable`: Optional [boolean value](#boolean-value). Specifies whether the pane can be resized. This is meaningless for a pane docked in the center.
+
+	For `panel`s, this defaults to true; for `toolbar`s, it defaults to false.
+
+* `aui.gripper`: Optional [boolean value](#boolean-value). Specifies whether the pane will have a place to grab that can be used to reposition it or tear it away. Note that if a `panel` does not have a gripper, its `aui.caption` will not be visible, and its `aui.button`s will be irrelevant.
+
+	Defaults to true.
+
 # Format
 
-## Element: app
+## Element app
 
-## Element: module
+The application node consists of a number of `module` nodes, followed by any number of frame and dialog windows.
 
-## Element: frame
+## Element module
 
-## Element: 
+Specifies a Python module to load and make available to any `py.` attributes used anywhere in this file. Essentially, it works as an `import` statement in Python. The directory where the XML file was found is considered the root directory for searching for modules, so any loose `.py` files in that directory will be made available to load as modules, as will any packages.
 
+Attributes:
+
+* `name`: Required. The name of the module/package/submodule to include.
+* `as`: Optional. Makes the given module accessible using the given name. The given name cannot have dots.
+
+Loading submodules is slightly different from `import`. In Python, you can do something like `import wx.aui` without importing `wx`. That is, you can import a submodule without importing the root module. In such a case, `wx.aui` can be used, but nothing else from `wx` is made available.
+
+This system forbids that, *unless* you provide an `as` attribute to give the submodule a particular name.
+
+## Element frame
+
+## Element panel
+
+* `aui.caption`: Optional string. Provides a visible name for the pane within its gripping area. If `aui.gripper` is set to false, then this will not be displayed.
+
+* `aui.buttons`: Optional. Specifies the names of buttons that are visible on the panel area, as a `|` separated list of names. Valid button names are "close", "pin", "minimize", and "maximize". Since they are displayed on the panel's gripping area, if `aui.gripper` is set to false, then these buttons will not be displayed.
+
+	Defaults to no buttons.
+
+* `aui.floatable`: Optional, [boolean value](#boolean-value). Specifies whether the panel can be pulled away and made into a floating window.
