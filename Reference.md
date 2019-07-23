@@ -12,7 +12,7 @@ The `app` element contains a number of [`module` elements](#element-module). The
 
 Any attribute that is prefixed by `py.` stores a single Python expression. These attributes are usually event handlers for a window of some kind. For event handlers, these expressions will be invoked whenever the event fires, being given a single parameter `event`. The only Python modules that are available to any particular `py.` element are those in the `module` list, as well as `wx` itself. Since `py.` elements are restricted to expressions, if you need more involved processing, you will need to call out to some other function.
 
-## Boolean values
+## Boolean value
 
 Some attributes have boolean values. This system uses lowercase "true" and "false" as the only valid boolean values.
 
@@ -56,7 +56,7 @@ When a WX window is added as a child of another window, its position and size is
 
 	Defaults to "left".
 	
-* `expand`: Optional, [boolean valued](#boolean-values). If true, then the window's size will expand to take up all of the available space provided by the sizer for that area. Otherwise, the window will be limited to its preferred size (specified either explicitly or computed implicitly).
+* `expand`: Optional, [boolean valued](#boolean-value). If true, then the window's size will expand to take up all of the available space provided by the sizer for that area. Otherwise, the window will be limited to its preferred size (specified either explicitly or computed implicitly).
 
 * `proportion`: Optional integer. If the value is non-zero, this represents the ratio of the leftover area the sizer will give this control relative to other controls with non-zero `proportion` values.
 
@@ -90,7 +90,7 @@ The direct child windows of the [frame window](#element-frame) are managed, not 
 
 	Defaults to true.
 
-# Format
+# Principle elements
 
 ## Element app
 
@@ -111,7 +111,31 @@ This system forbids that, *unless* you provide an `as` attribute to give the sub
 
 ## Element frame
 
+Creates a `wxFrame` with child windows specified by its element children. It may only have `panel` and `toolbar` elements as children.
+
+Though a `wxFrame` is certainly a `wxWindow`-derived object, it is not part of the window attribute group. Though it does have some of its attributes, their meaning is different in this context.
+
+* `id`: Required. An arbitrary string that is used to query the frame from the `Gui` object returned by `load_gui/xml`. It must be unique among all other `frame` and `dialog` objects.
+* `width`: Required. The width of the window.
+* `height`: Required. The height of the window.
+* `title`: Required. The string name of the window shown in the frame's title bar.
+
+`frame` windows under this system manage their children via the AUI system.
+
+
 ## Element panel
+
+A panel is a `wxPanel` element which is managed by the AUI of the main frame.
+
+This element can contain any container or control element.
+
+Attributes:
+
+* [Window group](#group-window) attributes
+
+* [AUI positioning](#group-aui-positioning) attributes
+
+* [Sizer group](#group-sizer) attributes.
 
 * `aui.caption`: Optional string. Provides a visible name for the pane within its gripping area. If `aui.gripper` is set to false, then this will not be displayed.
 
@@ -120,3 +144,18 @@ This system forbids that, *unless* you provide an `as` attribute to give the sub
 	Defaults to no buttons.
 
 * `aui.floatable`: Optional, [boolean value](#boolean-value). Specifies whether the panel can be pulled away and made into a floating window.
+
+## Element toolbar
+
+A toolbar is a `wxPanel` child of a `frame`, but its `wxAuiPaneInfo` is set to be a toolbar. This prevents it from being floatable and gives it a very specific toolbar-like styling. It also fixes its size to the one you specify.
+
+This element can contain any container or control element.
+
+Attributes:
+
+* [Window group](#group-window) attributes
+
+* [AUI positioning](#group-aui-positioning) attributes
+
+* [Sizer group](#group-sizer) attributes.
+
