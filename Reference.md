@@ -107,7 +107,9 @@ Attributes:
 
 Loading submodules is slightly different from `import`. In Python, you can do something like `import wx.aui` without importing `wx`. That is, you can import a submodule without importing the root module. In such a case, `wx.aui` can be used, but nothing else from `wx` is made available.
 
-This system forbids that, *unless* you provide an `as` attribute to give the submodule a particular name.
+This system forbids loading a submodule if the root module is not loaded, *unless* you load the submodule with an `as` attribute to give it a specific name.
+
+The system will error if you attempt to load a module `as` a previously loaded module name. Also, `wx` is always loaded, so you do not need to specify it.
 
 ## Element frame
 
