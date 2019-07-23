@@ -161,3 +161,26 @@ Attributes:
 
 * [Sizer group](#group-sizer) attributes.
 
+# Containers
+
+## Element sizer
+
+The sizer is precisely and only that: a `wxSizer`-derived sizer that is inserted into the containing window. All direct child windows (or other sizers) of this sizer are inserted into this sizer.
+
+Since this is not a window, it does not have the Window group attributes (well, it does not have all of them).
+
+Attributes:
+
+* [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
+
+* [Sizer positioning group](#group-sizer-positioning) attributes.
+
+* `width`: Optional. Specifies the default width of the sizer.
+
+* `height`: Optional. Specifies the default height of the sizer.
+
+# Control windows
+
+## Element static text
+
+## Element button
