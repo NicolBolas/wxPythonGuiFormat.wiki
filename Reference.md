@@ -175,7 +175,7 @@ Attributes:
 
 ## Element sizer
 
-The sizer is precisely and only that: a `wxSizer`-derived sizer that is inserted into the containing window. All direct child windows (or other sizers) of this sizer are inserted into this sizer.
+The `sizer` is precisely and only that: a `wxSizer`-derived sizer that is inserted into the containing window. All direct child windows (or other sizers) of this sizer are inserted into this sizer.
 
 Since this is not a window, it does not have the Window group attributes (well, it does not have all of them).
 
@@ -189,11 +189,38 @@ Attributes:
 
 * `height`: Optional. Specifies the default height of the sizer.
 
+## Element pane
+
+The `pane` defines a simple window that contains other windows. It is of type `wxPanel` (the element is named `pane` to differentiate it from the frame child `panel`). The principle difference between `pane` and `sizer` is that `pane` is a window.
+
+Attributes:
+
+* [Window group](#group-window) attributes
+
+* [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
+
+* [Sizer positioning group](#group-sizer-positioning) attributes.
+
 # Control windows
 
 ## Element static text
 
+Attributes:
+
+* [Window group](#group-window) attributes
+
+* [Sizer positioning group](#group-sizer-positioning) attributes.
+
+
 ## Element button
+
+Attributes:
+
+* `label`: The text for the button.
+
+* [Window group](#group-window) attributes
+
+* [Sizer positioning group](#group-sizer-positioning) attributes.
 
 ## Element spacer
 
