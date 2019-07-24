@@ -1,5 +1,3 @@
-
-
 # General information
 
 Since wxPython GUI Builder is based on wxPython and thus wxWidgets, this documentation will not attempt to explain wxWidget-specific concepts. So the details of the sizer mechanism or AUIs will not be covered. There are many pages on the Internet about such things.
@@ -194,6 +192,20 @@ Attributes:
 The `pane` defines a simple window that contains other windows. It is of type `wxPanel` (the element is named `pane` to differentiate it from the frame child `panel`). The principle difference between `pane` and `sizer` is that `pane` is a window.
 
 Attributes:
+
+* [Window group](#group-window) attributes
+
+* [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
+
+* [Sizer positioning group](#group-sizer-positioning) attributes.
+
+## Element box
+
+The `box` defines a visually-distinct box containing other windows. It is of type `wxStaticBox`, and the box is required to have a user-provided name. Note that `wxStaticBox` requires the use of a box sizer (specifically a `wxStaticBoxSizer`), but this system bypasses that, allowing you to put any kind of sizer in a `box`.
+
+Attributes:
+
+* `label`: Required. The visual description of this box.
 
 * [Window group](#group-window) attributes
 
