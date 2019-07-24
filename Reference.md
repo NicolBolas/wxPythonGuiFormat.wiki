@@ -213,6 +213,20 @@ Attributes:
 
 * [Sizer positioning group](#group-sizer-positioning) attributes.
 
+## Element coll-pane
+
+The `coll-pane` element defines a container of elements which can be collapsed, so that the child windows are no longer visible. This creates a `wxCollapsiblePane` object.
+
+Attributes:
+
+* `label`: Required. The label on the collapse button.
+
+* [Window group](#group-window) attributes
+
+* [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
+
+* [Sizer positioning group](#group-sizer-positioning) attributes.
+
 # Control windows
 
 ## Element static text
