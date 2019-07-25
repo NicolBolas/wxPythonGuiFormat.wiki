@@ -52,29 +52,29 @@ For grid sizers, the following attributes are available:
 
     Defaults to false.
 
-### Group Sizer Positioning
+### Group Layout Positioning
 
-When a WX window is added as a child of another window, its position and size is (usually) governed by a sizer. These attributes provide the effective parameters to `wx.Sizer.Add`.
+When a WX window is added as a child of another window, its position and size is (usually) governed by a sizer. Attributes prefixed by `layout.` affect the way the current window is added to its direct containing sizer. These are essentially parameters to `wxSizer::Add`.
 
-* `halign`: Optional. Defines the horizontal alignment of the window within the sizer's space. It may be "top", "center", or "bottom".
+* `layout.halign`: Optional. Defines the horizontal alignment of the window within the sizer's space. It may be "top", "center", or "bottom".
 
 	Defaults to "top".
 	
-* `valign`: Optional. Defines the vertical alignment of the window within the sizer's space. It may be "left", "center", or "right".
+* `layout.valign`: Optional. Defines the vertical alignment of the window within the sizer's space. It may be "left", "center", or "right".
 
 	Defaults to "left".
 	
-* `expand`: Optional, [boolean valued](#boolean-value). If true, then the window's size will expand to take up all of the available space provided by the sizer for that area. Otherwise, the window will be limited to its preferred size (specified either explicitly or computed implicitly).
+* `layout.expand`: Optional, [boolean valued](#boolean-value). If true, then the window's size will expand to take up all of the available space provided by the sizer for that area. Otherwise, the window will be limited to its preferred size (specified either explicitly or computed implicitly).
 
-* `proportion`: Optional integer. If the value is non-zero, this represents the ratio of the leftover area the sizer will give this control relative to other controls with non-zero `proportion` values.
-
-	Defaults to 0.
-	
-* `border.size`: Optional integer. Defines the number of pixels of space between this window and the edge of the sizer region in the directions specified by `border.dir`. If this attribute is specified, so too must be `border.dir`.
+* `layout.proportion`: Optional integer. If the value is non-zero, this represents the ratio of the leftover area the sizer will give this control relative to other controls with non-zero `proportion` values.
 
 	Defaults to 0.
 	
-* `border.dir`: Optional. The directions that the border size applies to. This value is a `|` separated series of the following directions: "left", "right", "top", and "bottom". So if you want a particular spacing border on the left and right, you specify `left|right`. You may also use "all" to specify all directions.
+* `layout.border-size`: Optional integer. Defines the number of pixels of space between this window and the edge of the sizer region in the directions specified by `border-dir`. If this attribute is specified, so too must be `border-dir`.
+
+	Defaults to 0.
+	
+* `layout.border-dir`: Optional. The directions that the border size applies to. This value is a `|` separated series of the following directions: "left", "right", "top", and "bottom". So if you want a particular spacing border on the left and right, you specify `left|right`. You may also use "all" to specify all directions.
 
 ### Group AUI Positioning
 
@@ -181,7 +181,7 @@ Attributes:
 
 * [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
 
-* [Sizer positioning group](#group-sizer-positioning) attributes.
+* [Sizer positioning group](#group-layout-positioning) attributes.
 
 * `width`: Optional. Specifies the default width of the sizer.
 
@@ -197,7 +197,7 @@ Attributes:
 
 * [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
 
-* [Sizer positioning group](#group-sizer-positioning) attributes.
+* [Sizer positioning group](#group-layout-positioning) attributes.
 
 ## Element box
 
@@ -211,7 +211,7 @@ Attributes:
 
 * [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
 
-* [Sizer positioning group](#group-sizer-positioning) attributes.
+* [Sizer positioning group](#group-layout-positioning) attributes.
 
 ## Element coll-pane
 
@@ -225,7 +225,7 @@ Attributes:
 
 * [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
 
-* [Sizer positioning group](#group-sizer-positioning) attributes.
+* [Sizer positioning group](#group-layout-positioning) attributes.
 
 # Control windows
 
@@ -235,7 +235,7 @@ Attributes:
 
 * [Window group](#group-window) attributes
 
-* [Sizer positioning group](#group-sizer-positioning) attributes.
+* [Sizer positioning group](#group-layout-positioning) attributes.
 
 
 ## Element button
@@ -246,7 +246,7 @@ Attributes:
 
 * [Window group](#group-window) attributes
 
-* [Sizer positioning group](#group-sizer-positioning) attributes.
+* [Sizer positioning group](#group-layout-positioning) attributes.
 
 ## Element spacer
 
@@ -254,5 +254,5 @@ A `spacer` simply inserts space into the current sizer. It acts like a non-visib
 
 Attributes:
 
-* `size`: Optional. The size to be taken up by the spacer.
-* `proportion`: Optional integer. It acts like the equivalently-named [sizer positioning group](#group-sizer-positioning) attribute.
+* `size`: Optional. The size to be taken up by the spacer. If you want a proportional space, you need not provide this value.
+* [Sizer positioning group](#group-layout-positioning) attributes, but really only `layout.proportion` is of particular value.
