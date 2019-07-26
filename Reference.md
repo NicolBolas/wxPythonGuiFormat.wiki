@@ -171,21 +171,23 @@ Attributes:
 
 # Containers
 
+Containers are elements below `panel` and `toolbar` which can contain other containers or controls. These can be nested arbitrarily.
+
 ## Element sizer
 
 The `sizer` is precisely and only that: a `wxSizer`-derived sizer that is inserted into the containing window. All direct child windows (or other sizers) of this sizer are inserted into this sizer.
 
-Since this is not a window, it does not have the Window group attributes (well, it does not have all of them).
+Since this is not a window, it does not have all of the Window group attributes.
 
 Attributes:
-
-* [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
-
-* [Sizer positioning group](#group-layout-positioning) attributes.
 
 * `width`: Optional. Specifies the default width of the sizer.
 
 * `height`: Optional. Specifies the default height of the sizer.
+
+* [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
+
+* [Sizer layout group](#group-layout-positioning) attributes.
 
 ## Element pane
 
@@ -197,7 +199,7 @@ Attributes:
 
 * [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
 
-* [Sizer positioning group](#group-layout-positioning) attributes.
+* [Sizer layout group](#group-layout-positioning) attributes.
 
 ## Element box
 
@@ -211,7 +213,7 @@ Attributes:
 
 * [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
 
-* [Sizer positioning group](#group-layout-positioning) attributes.
+* [Sizer layout group](#group-layout-positioning) attributes.
 
 ## Element coll-pane
 
@@ -225,9 +227,11 @@ Attributes:
 
 * [Sizer group](#group-sizer) attributes. These specify the exact type of sizer.
 
-* [Sizer positioning group](#group-layout-positioning) attributes.
+* [Sizer layout group](#group-layout-positioning) attributes.
 
 # Control windows
+
+Controls are windows that provide specific UI functionality. The user interacts directly with these. They usually do not have children, or if they do, those children are not directly window elements.
 
 ## Element static text
 
@@ -235,7 +239,7 @@ Attributes:
 
 * [Window group](#group-window) attributes
 
-* [Sizer positioning group](#group-layout-positioning) attributes.
+* [Sizer layout group](#group-layout-positioning) attributes.
 
 
 ## Element button
@@ -244,9 +248,11 @@ Attributes:
 
 * `label`: The text for the button.
 
+* `py.action`: A function to invoke when the button is clicked.
+
 * [Window group](#group-window) attributes
 
-* [Sizer positioning group](#group-layout-positioning) attributes.
+* [Sizer layout group](#group-layout-positioning) attributes.
 
 ## Element spacer
 
@@ -255,4 +261,23 @@ A `spacer` simply inserts space into the current sizer. It acts like a non-visib
 Attributes:
 
 * `size`: Optional. The size to be taken up by the spacer. If you want a proportional space, you need not provide this value.
-* [Sizer positioning group](#group-layout-positioning) attributes, but really only `layout.proportion` is of particular value.
+* [Sizer layout group](#group-layout-positioning) attributes, but really only `layout.proportion` is of particular value.
+
+## Element checkbox
+
+Adds a checkbox control, as a `wxCheckBox` object.
+
+Attributes:
+
+* `label`: Required. The text for the checkbox.
+
+* `states`: Optional. Specifies the number of states for the checkbox. This may be "two", "three", or "three-user". The difference between the latter two is that with "three", the user cannot directly set the checkbox to the third state.
+
+* `default`: Optional. Specifies the initial state of the checkbox. This can be "true", "false", or "undef", the latter being for the 3rd state.
+
+* `py.action`: A function to invoke when the checkbox is checked.
+
+* [Window group](#group-window) attributes
+
+* [Sizer layout group](#group-layout-positioning) attributes.
+
