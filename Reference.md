@@ -281,3 +281,29 @@ Attributes:
 
 * [Sizer layout group](#group-layout-positioning) attributes.
 
+## Element radiobox
+
+Adds a series of named radio buttons within a box. This box is defined via `wxRadioBox`.
+
+The names of the radio buttons in the box are defined by a series of child `radio` elements. Each `radio` element has an attribute `label` specifying the label for that button.
+
+Attributes:
+
+* `label`: Required. The text label for the box.
+
+* `orient`: Optional. Defines the stacking direction for the radio buttons: "horizontal" or "vertical". Note that, while `wxRadioBox` does indeed allow for 2D grid-like stacking, this system limits you to a single column or row.
+
+    Defaults to "vertical".
+
+* `default`: Optional. Specifies the initial value set by the radio box. It can be a 0-based integer index or the text name of one of the radio buttons.
+
+    Defaults to "0".
+
+* `py.action`: A function to invoke when the radio option is changed.
+
+* [Window group](#group-window) attributes
+
+* [Sizer layout group](#group-layout-positioning) attributes.
+
+
+
