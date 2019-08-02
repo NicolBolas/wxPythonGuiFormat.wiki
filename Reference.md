@@ -305,6 +305,36 @@ Attributes:
 
 * [Sizer layout group](#group-layout-positioning) attributes.
 
+## Element text-ctrl
+
+Creates a text control via `wxTextCtrl`.
+
+* `multiline`: Optional, boolean value. If true, then the text control will be multiline.
+
+    Defaults to false.
+
+* `readonly`: Optional, boolean value. If true, then users cannot change the text.
+
+    Defaults to false.
+
+* `wrap`: Optional, boolean value. If false, the text box will have a horizontal scrollbar. Otherwise, it will word-wrap.
+
+    Defaults to true.
+
+* `rich`: Optional, boolean value. If true, then the text box will have rich editing features.
+
+    Defaults to false.
+
+* `default`: Optional. Provides the initial text for the control.
+
+* `py.entry`: Optional. Python expression to be called when the user presses \<ENTER>. It is given the `event` parameter. The presence of this attribute also causes the control to capture the \<ENTER> key.
+
+* `py.change`:Optional. Python expression to be called when anything changes the control's text. It is given the `event` parameter.
+
+* [Window group](#group-window) attributes
+
+* [Sizer layout group](#group-layout-positioning) attributes.
+
 ## Element py.control
 
 This element represents a WX control created by a user-provided script. The attribute `py.window` defines a Python expression that will evaluate (given the parameters below) into some form of wxWindow-derived class. This could be an existing wxWidgets control that the builder does not support, or it could be a new user-derived window class.
