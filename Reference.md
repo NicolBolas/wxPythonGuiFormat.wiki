@@ -329,7 +329,27 @@ Creates a text control via `wxTextCtrl`.
 
 * `py.entry`: Optional. Python expression to be called when the user presses \<ENTER>. It is given the `event` parameter. The presence of this attribute also causes the control to capture the \<ENTER> key.
 
-* `py.change`:Optional. Python expression to be called when anything changes the control's text. It is given the `event` parameter.
+* `py.change`: Optional. Python expression to be called when anything changes the control's text. It is given the `event` parameter.
+
+* [Window group](#group-window) attributes
+
+* [Sizer layout group](#group-layout-positioning) attributes.
+
+## Element spin-ctrl-int and spin-ctrl-float
+
+These both create spin controls, one for integers (`wxSpinCtrl`) and one for floating-point values (`wxSpinCtrlDouble`). They have mostly identical functionality, save that one works with integers and the other with floats.
+
+Attributes:
+
+* `min`/`max`: Defines the closed range over which the spin control operates. Defaults to [0, 100].
+
+* `default`: Optional. Defines the initial value. Defaults to `min`.
+
+* `wrap`: Optional, boolean value. If true, specifies that the spin wraps around at `min` and `max`.
+
+* `increment`: Optional, available only to `spin-ctrl-float`. Specifies the amount that single clicks of up/down will move the value. Defaults to 1. Note that `wxSpinCtrlDouble` makes *no effort* to prevent you from giving the control a value which is not a multiple of `increment`.
+
+* `min-digits`: Optional, available only to `spin-ctrl-float`. Specifies the minimum number of digits past the decimal to display. Defaults to 0 (display as few digits as the value allows).
 
 * [Window group](#group-window) attributes
 
