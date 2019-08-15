@@ -2,7 +2,15 @@
 
 Since wxPython GUI Builder is based on wxPython and thus wxWidgets, this documentation will not attempt to explain wxWidget-specific concepts. So the details of the sizer mechanism or AUIs will not be covered. There are many pages on the Internet about such things.
 
+There are two ways to build the GUI from a given piece of XML: the simple way or the more complex route.
 
+The simple way is to call `wxpython_builder.application`, with the path to the XML file to process. This function will create a `wx.App` object, call the lower-level functions, and enter the main loop. This function therefore only returns when the main window is closed.
+
+Note that this function relies on the existence of a main window, as defined by [the `app` element]((#element-app) in the XML. If no main window can be found, an error results.
+
+The more complex way to use the system is to call `wxpython_builder.load_gui/build_gui`. The former function takes a path to an XML file to read (and process the XIncludes of), while the latter takes an already loaded (and XInclude-processed) lxml.etree element node. The return value is a `Gui` object, through which one can query all of the `frame`, `dialog` and individual control child windows. Frame and dialog windows are created hidden, so you can query a specific window and show it, as your code sees fit. You also have control over when the main loop is entered, and what happens after a frame is closed.
+
+The simplified `application` mechanism provides hooks to get at the `Gui` object (through the `app`'s `py.init` attribute), so you can do window querying and such before the window is displayed. `application` is good for setting up a batch script that would let you double-click on an XML file to load and execute.
 
 ## Scripting and event handling
 
@@ -103,6 +111,14 @@ The direct child windows of the [frame window](#element-frame) are managed, not 
 ## Element app
 
 The application node consists of a number of `module` nodes, followed by any number of frame and dialog windows.
+
+Attributes:
+
+* `main-wnd`: Optional. Specifies the `id` of a `frame` child of the `app` which should be considered the main window. The `application` function relies being able to find a main window. The loader will error if you specify a main window which cannot be found.
+
+    If you do not specify this attribute, it will assume that the frame with the `id` of "main" is the main window. However, it will not error immediately if no "main" is provided. Only `application` will emit an error if no main window is provided.
+
+* `py.init`: Optional. Specifies a Python expression to invoke. This expression is given the parameters `app` and `gui`, in that order. `app` is the `wx.App` being used by the application. `gui` is the `Gui` object created as the result of processing the XML. If this attribute is specified, this function will be called even if you use `load_gui` or `build_gui` directly (both of which take the `wx.App` object for the application and return the `Gui` object being built).
 
 ## Element module
 
