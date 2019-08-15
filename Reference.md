@@ -120,6 +120,8 @@ Attributes:
 
 * `py.init`: Optional. Specifies a Python expression to invoke. This expression is given the parameters `app` and `gui`, in that order. `app` is the `wx.App` being used by the application. `gui` is the `Gui` object created as the result of processing the XML. If this attribute is specified, this function will be called even if you use `load_gui` or `build_gui` directly (both of which take the `wx.App` object for the application and return the `Gui` object being built).
 
+    The modules available to this script are those which are available to any window child of this `app` element.
+
 ## Element module
 
 Specifies a Python module to load and make available to any `py.` attributes used anywhere in this file. Essentially, it works as an `import` statement in Python. The directory where the XML file was found is considered the root directory for searching for modules, so any loose `.py` files in that directory will be made available to load as modules, as will any packages.
