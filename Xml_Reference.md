@@ -2,21 +2,13 @@
 
 Since wxPython GUI Builder is based on wxPython and thus wxWidgets, this documentation will not attempt to explain wxWidget-specific concepts. So the details of the sizer mechanism or AUIs will not be covered. There are many pages on the Internet about such things.
 
-There are two ways to build the GUI from a given piece of XML: the simple way or the more complex route.
-
-The simple way is to call `wxpython_builder.application`, with the path to the XML file to process. This function will create a `wx.App` object, call the lower-level functions, and enter the main loop. This function therefore only returns when the main window is closed.
-
-Note that this function relies on the existence of a main window, as defined by [the `app` element]((#element-app) in the XML. If no main window can be found, an error results.
-
-The more complex way to use the system is to call `wxpython_builder.load_gui/build_gui`. The former function takes a path to an XML file to read (and process the XIncludes of), while the latter takes an already loaded (and XInclude-processed) lxml.etree element node. The return value is a `Gui` object, through which one can query all of the `frame`, `dialog` and individual control child windows. Frame and dialog windows are created hidden, so you can query a specific window and show it, as your code sees fit. You also have control over when the main loop is entered, and what happens after a frame is closed.
-
-The simplified `application` mechanism provides hooks to get at the `Gui` object (through the `app`'s `py.init` attribute), so you can do window querying and such before the window is displayed. `application` is good for setting up a batch script that would let you double-click on an XML file to load and execute.
+The XML format is defined by a RelaxNG schema. However, this schema is not used to *verify* the format of the XML which is loaded. Some things are verified, and some things are not. So if you want to make certain that your XML is correct, you should validate it against the schema. Though even then, there are some validation rules which cannot be checked by the schema, but the system will fail to build your windows in those cases.
 
 ## Scripting and event handling
 
-The `app` element contains a number of [`module` elements](#element-module). These define Python modules which are to be made . Note that the path to the target XML file is part of the current path, so Python files in the same directory and packages in subdirectories are available.
+The [`app` element](#element-app), the primary root node, contains a number of [`module` elements](#element-module). These define Python modules which are to be made available to any scripts used by the windows in that file. This system makes sure that the location of the current XML path affects the module loading path, so Python files in the same directory and packages in subdirectories are available to the `module` element.
 
-Any attribute that is prefixed by `py.` stores a single Python expression. These attributes are usually event handlers for a window of some kind. For event handlers, these expressions will be invoked whenever the event fires, being given a single parameter `event`. The only Python modules that are available to any particular `py.` element are those in the `module` list, as well as `wx` itself. Since `py.` elements are restricted to expressions, if you need more involved processing, you will need to call out to some other function.
+Any attribute that is prefixed by `py.` represents a single Python expression. These attributes are usually event handlers for a window of some kind. For event handlers, these expressions will be invoked whenever the event fires, being given a single parameter `event`. The only Python modules that are available to any particular `py.` element are those specified by a `module`, as well as `wx` itself (if you need submodules of `wx`, you will have to use a `module` to explicitly bring them in). Since `py.` elements are restricted to a single expression, if you need more involved processing, you will need to call out to some other function, likely defined in your module.
 
 ## Boolean value
 
@@ -24,15 +16,15 @@ Some attributes have boolean values. This system uses lowercase "true" and "fals
 
 ## Attribute groups
 
-There are many elements that share the same set of attributes, based on a variety of factors. To minimize redundancy, this section of the reference will cover these attribute groupings.
+There are many elements that share the same set of attributes. To minimize redundancy, this section of the reference will cover these attribute groupings.
 
 ### Group Window
 
-Elements that represent actual `wxWindow`-derived windows are (usually) part of this group. The common attributes for this group are:
+Elements that represent actual `wxWindow`-derived windows are almost always part of this group. The common attributes for this group are:
 
 * `id`: An optional arbitrary string identifier used to fetch this window from the `Gui` object. If this string is not provided, there will not be an easy way to find the window.
 
-	Each `id` must be unique, but its uniqueness is only restricted to a certain context. Frame and dialog ids are required to be unique from each other. Child windows of a particular frame or dialog must have unique `id`s, but children of another frame or dialog can use the same `id`.
+	Each `id` must be unique, but its uniqueness is only restricted to a certain context. `frame` element `id`s must be unique to any other `frame` element. `dialog` element `id`s must be unique to any other `dialog` element. Child windows of a particular frame or dialog must have unique `id`s relative to any other child of that frame/dialog, but children of another frame or dialog can use the same `id`.
 	
 * `tooltip`: An optional string used as the tool-tip for the window.
 
@@ -42,9 +34,9 @@ Elements that represent actual `wxWindow`-derived windows are (usually) part of 
 
 ### Group Sizer Definition
 
-Any element which represents a window that contains other windows (except the `frame`, which uses the AUI system to manage its direct children) must provide information needed to define a sizer. These attributes define the sizer used.
+WxWidgets uses a sizer system to determine the position of windows in most cases. This system defines the sizer's property and nature through attributes. Any element which can contain child windows/sizers will need these attributes, even if it does not actually have children.
 
-The name of the attribute tells you what kind of sizer is being created, and you cannot mix attributes for different kinds of sizers. All window-containing elements must provide attributes for one of the sizer types.
+The name of the attribute tells you what kind of sizer is being created, and you cannot mix attributes for different kinds of sizers. Since a sizer is required by the builder system, you must use at least one set of the sizer types must be specified by these attributes.
 
 For box sizers, the following attributes are available:
 
@@ -52,7 +44,7 @@ For box sizers, the following attributes are available:
 
 For grid sizers, the following attributes are available:
 
-* `grid.columns`, `grid.rows`: At least one of these must be present for a grid sizer. These define the number of columns and rows for the grid. 0 or not specifying one of them means that the number should be automatically determined (essentially expanding indefinitely in that direction).
+* `grid.columns`, `grid.rows`: At least one of these must be present to define a grid sizer. These define the number of columns and rows for the grid. 0 or not specifying one of them means that the number should be automatically determined (essentially expanding indefinitely in that direction).
 
 * `grid.vgap`, `grid.hgap`: Optional. These define the gap in pixels between columns or rows respectively. Defaults to 0.
 
@@ -141,15 +133,14 @@ The system will error if you attempt to load a module `as` a previously loaded m
 
 Creates a `wxFrame` with child windows specified by its element children. It may only have `panel` and `toolbar` elements as children.
 
+`frame` windows under this system always manage their children via the AUI system. As such, they do not have sizer definition attributes.
+
 Though a `wxFrame` is certainly a `wxWindow`-derived object, it is not part of the window attribute group. Though it does have some of its attributes, their meaning is different in this context.
 
 * `id`: Required. An arbitrary string that is used to query the frame from the `Gui` object returned by `load_gui/xml`. It must be unique among all other `frame` and `dialog` objects.
 * `width`: Required. The width of the window.
 * `height`: Required. The height of the window.
 * `title`: Required. The string name of the window shown in the frame's title bar.
-
-`frame` windows under this system manage their children via the AUI system.
-
 
 ## Element panel
 
@@ -165,7 +156,7 @@ Attributes:
 
 * [Sizer group](#group-sizer) attributes.
 
-* `aui.caption`: Optional string. Provides a visible name for the pane within its gripping area. If `aui.gripper` is set to false, then this will not be displayed.
+* `aui.caption`: Optional string. Provides a visible name for the pane within its gripping area. If `aui.gripper` is set to false, then the caption will not be displayed.
 
 * `aui.buttons`: Optional. Specifies the names of buttons that are visible on the panel area, as a `|` separated list of names. Valid button names are "close", "pin", "minimize", and "maximize". Since they are displayed on the panel's gripping area, if `aui.gripper` is set to false, then these buttons will not be displayed.
 
